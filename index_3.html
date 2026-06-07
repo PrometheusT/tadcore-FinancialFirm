@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varden Wealth Group | Full-Service Financial Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone:      #F7F5F2;
+    --stone-mid:  #EAE6E0;
+    --stone-dark: #D4CEC6;
+    --ink:        #1A1A18;
+    --ink-mid:    #3A3A36;
+    --ink-soft:   #6B6B65;
+    --sage:       #3D5A4F;
+    --sage-light: #EBF0EE;
+    --sage-mid:   #2C4238;
+    --copper:     #B07D4F;
+    --white:      #FFFFFF;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans:  'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── VIDEO BACKGROUND ── */
+  #video-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+  #video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  #video-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 12, 0.78);
+    z-index: 1;
+  }
+
+  /* ── PAGE OVERLAY — lets sections sit above video but still show through ── */
+  .section-solid {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+  }
+  .section-translucent {
+    position: relative;
+    z-index: 1;
+    background: rgba(247, 245, 242, 0.96);
+  }
+  .section-dark {
+    position: relative;
+    z-index: 1;
+    background: rgba(18, 22, 20, 0.88);
+    backdrop-filter: blur(4px);
+  }
+  .section-sage {
+    position: relative;
+    z-index: 1;
+    background: rgba(44, 66, 56, 0.95);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 64px;
+    transition: background 0.4s, padding 0.3s, border-color 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10, 14, 12, 0.92);
+    backdrop-filter: blur(16px);
+    padding: 18px 64px;
+    border-bottom-color: rgba(176, 125, 79, 0.2);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-logo span { color: var(--copper); }
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--copper); }
+  .nav-cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    background: var(--copper);
+    padding: 11px 26px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #c48e5e; }
+
+  /* ── HERO ── */
+  #home {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 64px 100px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    align-items: end;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 32px;
+  }
+  .hero-tag-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--copper);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 6.5vw, 84px);
+    font-weight: 400;
+    line-height: 1.06;
+    color: var(--white);
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--copper);
+  }
+  .hero-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    line-height: 1.9;
+    margin-bottom: 48px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn-copper {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    background: var(--copper);
+    padding: 15px 32px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-copper:hover { background: #c48e5e; }
+  .btn-outline-white {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 15px 32px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover {
+    border-color: var(--copper);
+    color: var(--copper);
+  }
+
+  /* hero right card */
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(176,125,79,0.25);
+    backdrop-filter: blur(20px);
+    padding: 40px 36px;
+    border-radius: 3px;
+    position: relative;
+  }
+  .hero-card-top {
+    width: 32px;
+    height: 2px;
+    background: var(--copper);
+    margin-bottom: 28px;
+  }
+  .hero-card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 12px;
+  }
+  .hero-card-stat {
+    font-family: var(--serif);
+    font-size: 58px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-card-stat span { color: var(--copper); }
+  .hero-card-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+  }
+  .hero-card-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-bottom: 24px;
+  }
+  .hero-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .hero-card-row:last-child { margin-bottom: 0; }
+  .hero-card-row-label { font-size: 12px; color: rgba(255,255,255,0.4); }
+  .hero-card-row-val { font-size: 13px; font-weight: 500; color: var(--white); }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(176,125,79,0.6), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    position: relative;
+    z-index: 1;
+    background: rgba(176,125,79,0.12);
+    border-top: 1px solid rgba(176,125,79,0.2);
+    border-bottom: 1px solid rgba(176,125,79,0.2);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding: 0 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .marquee-item::after {
+    content: '·';
+    color: var(--copper);
+    font-size: 14px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 64px; }
+  .section-max { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.015em;
+  }
+  .section-title em { font-style: italic; }
+
+  /* ── SERVICES ── */
+  #services { padding: 120px 64px; }
+  .services-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 72px;
+  }
+  .services-intro .section-title { color: var(--ink); }
+  .services-intro-right {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--stone-dark);
+  }
+  .service-card {
+    background: var(--white);
+    padding: 44px 36px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--copper);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: var(--stone); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: var(--serif);
+    font-size: 12px;
+    color: var(--copper);
+    opacity: 0.7;
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+  .service-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 28px;
+  }
+  .service-cta {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .service-cta::after { content: '→'; transition: transform 0.2s; }
+  .service-card:hover .service-cta::after { transform: translateX(4px); }
+
+  /* ── RESULTS ── */
+  #results { padding: 120px 64px; }
+  .results-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .results-left { position: sticky; top: 120px; }
+  .results-left .section-title { color: var(--white); }
+  .results-left .section-tag { color: var(--copper); }
+  .results-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.85;
+    margin-top: 20px;
+  }
+  .results-disc {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    color: rgba(255,255,255,0.22);
+    line-height: 1.7;
+  }
+  .results-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .result-row {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .result-row:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(176,125,79,0.25);
+  }
+  .result-cat {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 8px;
+  }
+  .result-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  .result-meta { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .result-figure { text-align: right; flex-shrink: 0; }
+  .result-number {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  .result-type {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── TRUST BAND ── */
+  .trust-band {
+    position: relative;
+    z-index: 1;
+    background: rgba(10,14,12,0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(176,125,79,0.15);
+    border-bottom: 1px solid rgba(176,125,79,0.15);
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .trust-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+  }
+  .trust-item {
+    flex: 1;
+    padding: 52px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-num {
+    font-family: var(--serif);
+    font-size: 44px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .trust-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .trust-accent {
+    width: 20px;
+    height: 2px;
+    background: var(--copper);
+    margin: 0 auto 16px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    position: relative;
+    z-index: 1;
+    padding: 110px 64px;
+    text-align: center;
+  }
+  .cta-inner { max-width: 640px; margin: 0 auto; }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .cta-title em { font-style: italic; color: var(--copper); }
+  .cta-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.85;
+    margin-bottom: 44px;
+  }
+  .btn-white {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--white);
+    padding: 17px 42px;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-white:hover { background: var(--stone); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(8,11,9,0.97);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 80px 64px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 36px;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--copper); }
+  .footer-about {
+    font-size: 13px;
+    color: rgba(255,255,255,0.28);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 22px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 11px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.28);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: rgba(255,255,255,0.6); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.18);
+    flex-shrink: 0;
+  }
+  .footer-disc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.15);
+    line-height: 1.65;
+    max-width: 640px;
+    text-align: right;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    #home { padding: 0 24px 80px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    section { padding: 80px 24px; }
+    #services { padding: 80px 24px; }
+    #results { padding: 80px 24px; }
+    .services-intro { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .results-layout { grid-template-columns: 1fr; gap: 48px; }
+    .results-left { position: static; }
+    .trust-inner { flex-wrap: wrap; }
+    .trust-item { flex: 1 1 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .cta-section { padding: 80px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .footer-disc { text-align: left; max-width: 100%; }
+    footer { padding: 60px 24px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<div id="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_25fps.mp4" type="video/mp4">
+    <source src="https://cdn.pixabay.com/video/2023/06/22/168352-841391725_large.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#home" class="nav-logo">Varden <span>Wealth</span> Group</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Schedule a Call</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid">
+    <div class="hero-left reveal">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Fee-Only · Fiduciary · Est. 2001
+      </div>
+      <h1>
+        Your wealth.<br>
+        Managed with <em>intention.</em>
+      </h1>
+      <p class="hero-body">Varden Wealth Group delivers comprehensive financial planning for individuals, families, and business owners who expect more than a cookie-cutter portfolio strategy. We plan for the full picture.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-copper">Start the Conversation</a>
+        <a href="#results" class="btn-outline-white">View Client Results</a>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="hero-card">
+        <div class="hero-card-top"></div>
+        <div class="hero-card-label">Composite Client Performance — 2024</div>
+        <div class="hero-card-stat"><span>+</span>18.4%</div>
+        <div class="hero-card-sub">Average annual return across managed portfolios</div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-row">
+          <span class="hero-card-row-label">Assets Under Management</span>
+          <span class="hero-card-row-val">$2.1B</span>
+        </div>
+        <div class="hero-card-row">
+          <span class="hero-card-row-label">Avg. Client Relationship</span>
+          <span class="hero-card-row-val">14 Years</span>
+        </div>
+        <div class="hero-card-row">
+          <span class="hero-card-row-label">Client Retention Rate</span>
+          <span class="hero-card-row-val">96.3%</span>
+        </div>
+        <div class="hero-card-row">
+          <span class="hero-card-row-label">CFP-Certified Advisors</span>
+          <span class="hero-card-row-val">12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Investment Management</span>
+    <span class="marquee-item">Retirement Planning</span>
+    <span class="marquee-item">Tax Strategy</span>
+    <span class="marquee-item">Estate Planning</span>
+    <span class="marquee-item">Business Succession</span>
+    <span class="marquee-item">Risk & Insurance</span>
+    <span class="marquee-item">College Funding</span>
+    <span class="marquee-item">Wealth Transfer</span>
+    <span class="marquee-item">Investment Management</span>
+    <span class="marquee-item">Retirement Planning</span>
+    <span class="marquee-item">Tax Strategy</span>
+    <span class="marquee-item">Estate Planning</span>
+    <span class="marquee-item">Business Succession</span>
+    <span class="marquee-item">Risk & Insurance</span>
+    <span class="marquee-item">College Funding</span>
+    <span class="marquee-item">Wealth Transfer</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section-solid">
+  <div class="section-max">
+    <div class="services-intro reveal">
+      <div>
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">One firm. Every<br>financial <em>decision.</em></h2>
+      </div>
+      <div class="services-intro-right">
+        We don't manage a corner of your finances in isolation. From the structure of your portfolio to the tax implications of your business exit, every decision we make connects to the whole — because your financial life works as a system.
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-name">Investment Management</div>
+        <p class="service-desc">Actively managed, diversified portfolios built around your specific risk tolerance, time horizon, and life objectives — not a model portfolio designed for someone else.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-name">Retirement Planning</div>
+        <p class="service-desc">401(k) optimization, IRA strategy, pension coordination, Social Security timing, and withdrawal sequencing — engineered around the retirement you've worked toward.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-name">Tax Strategy</div>
+        <p class="service-desc">Year-round, proactive tax planning that works alongside your CPA — not after the fact. We structure decisions to reduce your liability and protect what you've earned.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-name">Estate Planning</div>
+        <p class="service-desc">Wills, trusts, beneficiary coordination, and generational wealth transfer — structured to ensure your assets reach the right people in the right way.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-name">Business Owner Services</div>
+        <p class="service-desc">Exit planning, buy-sell agreements, key-person coverage, and succession strategy for owners who have built something worth protecting.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-name">Risk & Insurance</div>
+        <p class="service-desc">Comprehensive analysis of life, disability, long-term care, and liability coverage — so your plan holds together even when circumstances don't.</p>
+        <a href="#contact" class="service-cta">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section-dark">
+  <div class="section-max">
+    <div class="results-layout">
+      <div class="results-left reveal">
+        <div class="section-tag">Client Outcomes</div>
+        <h2 class="section-title" style="color:var(--white);">Numbers that<br><em style="color:var(--copper);">speak for themselves.</em></h2>
+        <p class="results-desc">These are real outcomes from real planning relationships. Client names are withheld. The figures are not projections — they are what happened.</p>
+        <p class="results-disc">Past performance does not guarantee future results. Outcomes vary based on market conditions, individual risk profile, time horizon, and financial circumstances. All figures represent actual client results.</p>
+      </div>
+      <div class="results-right">
+        <div class="result-row reveal">
+          <div>
+            <div class="result-cat">Retirement Planning</div>
+            <div class="result-title">Retired 11 Years Ahead of Schedule</div>
+            <div class="result-meta">Business owner · Pacific Northwest · 22-year relationship</div>
+          </div>
+          <div class="result-figure">
+            <div class="result-number">$4.7M</div>
+            <div class="result-type">Retirement Portfolio</div>
+          </div>
+        </div>
+        <div class="result-row reveal">
+          <div>
+            <div class="result-cat">Investment Management</div>
+            <div class="result-title">Consistent Growth Through Two Downturns</div>
+            <div class="result-meta">Dual-income household · California · 16-year relationship</div>
+          </div>
+          <div class="result-figure">
+            <div class="result-number">+312%</div>
+            <div class="result-type">Total Portfolio Growth</div>
+          </div>
+        </div>
+        <div class="result-row reveal">
+          <div>
+            <div class="result-cat">Tax Strategy</div>
+            <div class="result-title">Multi-Year Reduction Plan for a High Earner</div>
+            <div class="result-meta">Physician practice owner · Texas · 8-year relationship</div>
+          </div>
+          <div class="result-figure">
+            <div class="result-number">$880K</div>
+            <div class="result-type">Tax Savings</div>
+          </div>
+        </div>
+        <div class="result-row reveal">
+          <div>
+            <div class="result-cat">Business Succession</div>
+            <div class="result-title">Structured Exit — Manufacturing Company Sale</div>
+            <div class="result-meta">Family-owned business · Midwest · 14-year relationship</div>
+          </div>
+          <div class="result-figure">
+            <div class="result-number">$11.2M</div>
+            <div class="result-type">Net Sale Proceeds</div>
+          </div>
+        </div>
+        <div class="result-row reveal">
+          <div>
+            <div class="result-cat">Estate Planning</div>
+            <div class="result-title">Generational Transfer — Zero Federal Estate Tax</div>
+            <div class="result-meta">Multigenerational family · Florida · 18-year relationship</div>
+          </div>
+          <div class="result-figure">
+            <div class="result-number">$6.3M</div>
+            <div class="result-type">Transferred Tax-Free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div class="trust-band">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <div class="trust-accent"></div>
+      <div class="trust-num">$2.1B</div>
+      <div class="trust-label">Assets Under Management</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-accent"></div>
+      <div class="trust-num">96%</div>
+      <div class="trust-label">Client Retention Rate</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-accent"></div>
+      <div class="trust-num">23</div>
+      <div class="trust-label">Years in Practice</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-accent"></div>
+      <div class="trust-num">840+</div>
+      <div class="trust-label">Families Served</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <div class="cta-title">Your first meeting<br>is <em>always</em> on us.</div>
+    <p class="cta-body">No sales pitch. No obligation. A direct conversation about your financial situation, your goals, and whether we're the right firm to help you get there.</p>
+    <a href="tel:+13105550188" class="btn-white">Call (310) 555-0188</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Varden <span>Wealth</span> Group</div>
+      <p class="footer-about">A fee-only, fiduciary financial planning firm serving high-net-worth individuals, families, and business owners since 2001. SEC-Registered Investment Adviser.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Services</div>
+      <ul>
+        <li><a href="#services">Investment Management</a></li>
+        <li><a href="#services">Retirement Planning</a></li>
+        <li><a href="#services">Tax Strategy</a></li>
+        <li><a href="#services">Estate Planning</a></li>
+        <li><a href="#services">Business Services</a></li>
+        <li><a href="#services">Risk & Insurance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <ul>
+        <li><a href="#results">Client Results</a></li>
+        <li><a href="#contact">Schedule a Call</a></li>
+        <li><a href="#">Our Philosophy</a></li>
+        <li><a href="#">ADV Part 2 Disclosure</a></li>
+        <li><a href="#">Form CRS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="#">10880 Wilshire Blvd, Suite 1800</a></li>
+        <li><a href="#">Los Angeles, CA 90024</a></li>
+        <li><a href="tel:+13105550188">(310) 555-0188</a></li>
+        <li><a href="mailto:hello@vardenwealth.com">hello@vardenwealth.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Varden Wealth Group LLC. All rights reserved.</div>
+    <div class="footer-disc">Investment advisory services offered through Varden Wealth Group LLC, a registered investment adviser. Registration with the SEC does not imply a certain level of skill or training. Past performance is not indicative of future results. All investment strategies involve risk, including the possible loss of principal.</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
